@@ -1,0 +1,45 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html,body{
+    height: 100%;
+    width: 100%;
+    background-color: #0f172a;
+    font-family: system-ui, -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    
+}
+
+h1{
+    color: white;
+}
+.container{
+    height: 60%;
+    width: 80%;
+    border: 3px solid white;
+    overflow: auto;
+    position: relative;
+}
+.container h2{
+    position: absolute;
+}
+
+.btn-change{
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.4s ease;
+}
+
+.btn-change:hover{
+    color: rgb(0,0,0);
+    background-color: rgba(222, 217, 217, 0.850);
+}
