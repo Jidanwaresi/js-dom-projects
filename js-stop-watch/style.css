@@ -1,0 +1,149 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+body {
+    min-height: 100dvh;
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    place-content: center;
+    justify-items: center;
+    gap: clamp(18px, 4vw, 28px) clamp(10px, 2.5vw, 18px);
+    padding: clamp(12px, 4vw, 32px);
+    background: radial-gradient(circle at top, #1e293b 0%, #090d16 70%);
+    color: #f8fafc;
+    overflow-x: hidden;
+}
+
+/* Top title */
+body > h1 {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: clamp(0.8rem, 2.2vw, 1rem);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: #94a3b8;
+}
+
+/* Stopwatch card (Fluid width for all screens) */
+main {
+    grid-column: 1 / -1;
+    width: clamp(290px, 92vw, 660px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(4px, 1.8vw, 16px);
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    padding: clamp(20px, 5vw, 40px) clamp(12px, 4vw, 44px);
+    border-radius: clamp(16px, 3vw, 24px);
+}
+
+/* Time unit blocks */
+main div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(4px, 1.2vw, 8px);
+    min-width: 0;
+}
+
+main div h1 {
+    font-size: clamp(1.5rem, 7vw, 3.75rem);
+    font-weight: 700;
+    line-height: 1;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    color: #f8fafc;
+}
+
+#ms {
+    color: #22d3ee;
+}
+
+main div p {
+    font-size: clamp(0.55rem, 1.8vw, 0.75rem);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #64748b;
+}
+
+/* Colon separators */
+main span {
+    font-size: clamp(1.1rem, 4.5vw, 2.5rem);
+    font-weight: 300;
+    color: #475569;
+    margin-bottom: clamp(12px, 3vw, 22px);
+    user-select: none;
+}
+
+/* Buttons */
+button {
+    padding: clamp(10px, 2.5vw, 13px) clamp(16px, 4.5vw, 32px);
+    border: 1px solid transparent;
+    border-radius: clamp(10px, 2vw, 12px);
+    font-size: clamp(0.82rem, 2.5vw, 0.95rem);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    white-space: nowrap;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0) scale(0.97);
+}
+
+#On-btn {
+    justify-self: end;
+    background-color: #06b6d4;
+    color: #042f2e;
+    box-shadow: 0 8px 20px -6px rgba(6, 182, 212, 0.5);
+}
+
+#On-btn:hover {
+    background-color: #22d3ee;
+    box-shadow: 0 12px 24px -6px rgba(34, 211, 238, 0.6);
+}
+
+#off-btn {
+    justify-self: center;
+    background-color: #ef4444;
+    color: #ffffff;
+    box-shadow: 0 8px 20px -6px rgba(239, 68, 68, 0.45);
+}
+
+#off-btn:hover {
+    background-color: #f87171;
+    box-shadow: 0 12px 24px -6px rgba(248, 113, 113, 0.55);
+}
+
+#reset-btn {
+    justify-self: start;
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #e2e8f0;
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+#reset-btn:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
